@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Berlinas – atrask miestą savaitgaliui</title>
+  <meta name="description" content="Berlino kelionės landing page: ką pamatyti, planas, kainos, patarimai ir registracija." />
+
+  <style>
+    :root{
+      --bg:#f5f5ff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#0b1020;
+      --brand:#7c3aed;
+      --brand2:#16a34a;
+      --stroke:rgba(15,23,42,.08);
+      --shadow: 0 18px 45px rgba(15,23,42,.08);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(129,140,248,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(52,211,153,.20), transparent 55%),
+        radial-gradient(900px 500px at 40% 95%, rgba(59,130,246,.18), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(var(--max), calc(100% - 48px)); margin:0 auto; }
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(249,250,251,.92), rgba(249,250,251,.78));
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .logo{
+      display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px;
+    }
+    .badge{
+      width:34px; height:34px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--brand), #3b82f6, var(--brand2), var(--brand));
+      box-shadow: 0 10px 30px rgba(124,58,237,.25);
+    }
+    .nav-links{ display:flex; gap:18px; align-items:center; color:var(--muted); font-weight:600; }
+    .nav-links a{ padding:8px 10px; border-radius:12px; }
+    .nav-links a:hover{ background:rgba(15,23,42,.04); color:var(--text); }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px; border-radius:14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      gap:10px;
+    }
+    .btn:hover{ background: rgba(248,250,252,1); border-color: rgba(148,163,184,.6); }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      border-color: rgba(124,58,237,.2);
+      background: linear-gradient(135deg, rgba(129,140,248,1), rgba(59,130,246,.9));
+      box-shadow: 0 18px 45px rgba(129,140,248,.45);
+    }
+    .btn-primary:hover{
+      background: linear-gradient(135deg, rgba(124,58,237,1), rgba(59,130,246,1));
+      border-color: rgba(124,58,237,.6);
+    }
+
+    /* Hero */
+    .hero{ padding:52px 0 18px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:28px;
+      align-items:stretch;
+    }
+    .hero h1{
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.05;
+      margin:0 0 12px;
+      letter-spacing:-.8px;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 16.5px;
+      margin: 0 0 22px;
+      max-width: 56ch;
+    }
+    .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .hero-meta{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px;
+      color: var(--muted);
+      font-weight:600;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+      border-radius: 999px;
+    }
+    .dot{ width:8px; height:8px; border-radius:50%; background: var(--brand2); box-shadow:0 0 0 4px rgba(34,197,94,.15); }
+
+    .hero-card{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, #ffffff, #eef2ff);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-120px -120px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.35), transparent 60%);
+      filter: blur(0px);
+      pointer-events:none;
+    }
+    .photo{
+      border-radius: 16px;
+      height: 210px;
+      background:
+        linear-gradient(135deg, rgba(15,23,42,.05), rgba(15,23,42,.25)),
+        url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      border:1px solid rgba(148,163,184,.35);
+    }
+    .card-row{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px; margin-top:12px;
+    }
+    .mini{
+      border:1px solid var(--stroke);
+      background: #ffffff;
+      border-radius: 16px;
+      padding:12px;
+    }
+    .kpi{ font-weight:800; font-size:18px; margin:0 0 2px; }
+    .kpi-sub{ margin:0; color:var(--muted); font-weight:600; font-size:13px; }
+
+    /* Sections */
+    section{ padding: 34px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom:16px;
+    }
+    h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .hint{ color: var(--muted); font-weight:600; }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      border:1px solid var(--stroke);
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 12px 32px rgba(15,23,42,.08);
+    }
+    .card strong{ font-size:15px; }
+    .card p{ margin:8px 0 0; color:var(--muted); }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .timeline{
+      display:grid; gap:10px;
+      margin:0; padding:0; list-style:none;
+    }
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      border:1px solid var(--stroke);
+      background: #f9fafb;
+      border-radius: 16px;
+      padding:12px;
+    }
+    .num{
+      width:30px; height:30px; border-radius:10px;
+      display:grid; place-items:center;
+      font-weight:900;
+      background: rgba(129,140,248,.16);
+      border:1px solid rgba(129,140,248,.5);
+      flex: 0 0 auto;
+    }
+    .step h3{ margin:0; font-size:15px; }
+    .step p{ margin:4px 0 0; color:var(--muted); font-weight:600; }
+
+    .quote{
+      display:grid; gap:12px;
+    }
+    .quote .card{ padding:18px; }
+    .stars{ letter-spacing:1px; }
+    .who{ color:var(--muted); font-weight:700; margin-top:10px; }
+
+    /* Pricing / Form */
+    .pricing{
+      display:grid; grid-template-columns: 1.05fr .95fr;
+      gap:14px; align-items:stretch;
+    }
+    .price{
+      font-size:40px; font-weight:900; margin:6px 0 4px; letter-spacing:-1px;
+    }
+    .small{ color:var(--muted); font-weight:600; }
+    .list{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+    .li{
+      display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-weight:650;
+    }
+    .check{
+      width:20px; height:20px; border-radius:7px; flex:0 0 auto;
+      background: rgba(34,197,94,.18); border:1px solid rgba(34,197,94,.35);
+      display:grid; place-items:center; color:#bff7d1; font-weight:900;
+      margin-top:1px;
+    }
+    form{
+      display:grid; gap:10px;
+    }
+    label{ font-weight:700; color: var(--muted); font-size:12px; }
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background: #ffffff;
+      color: var(--text);
+      outline:none;
+    }
+    textarea{ min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(124,58,237,.55);
+      box-shadow: 0 0 0 4px rgba(124,58,237,.14);
+    }
+    .form-row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+    /* FAQ */
+    details{
+      border:1px solid var(--stroke);
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    details p{ margin:10px 0 0; color:var(--muted); font-weight:650; }
+
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid var(--stroke);
+      color:var(--muted);
+      font-weight:650;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid, .pricing{ grid-template-columns: 1fr; }
+      .card-row{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px){
+      .nav-links{ display:none; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .split{ grid-template-columns: 1fr; }
+      .form-row{ grid-template-columns: 1fr; }
+      .card-row{ grid-template-columns: 1fr; }
+      .hero{ padding-top:34px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="Berlin Landing">
+        <span class="badge" aria-hidden="true"></span>
+        <span>Berlinas<span style="color:var(--muted); font-weight:800;"> / Weekend</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Pagrindinė navigacija">
+        <a href="#highlights">Highlights</a>
+        <a href="#planas">Planas</a>
+        <a href="#atsiliepimai">Atsiliepimai</a>
+        <a href="#kaina">Kaina</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#registracija">Registruotis →</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill" style="margin-bottom:14px;">
+            <span class="dot" aria-hidden="true"></span>
+            <span style="font-weight:800;">Naujas maršrutas 48 valandoms</span>
+            <span style="color:var(--muted); font-weight:700;">• muziejai • maistas • kvartalai</span>
+          </div>
+
+          <h1>Berlinas, kurį norėsi pamatyti dar kartą.</h1>
+          <p class="lead">
+            Vienas puslapis – visas planas: ką pamatyti, kur pavalgyti, kaip judėti mieste ir kaip sutaupyti.
+            Tinka tiek pirmam kartui, tiek grįžtantiems.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#registracija">Gauti planą el. paštu</a>
+            <a class="btn" href="#planas">Peržiūrėti 2 dienų planą</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="pill"><span class="dot" style="background:var(--brand);" aria-hidden="true"></span> ~10 vietų per dieną</span>
+            <span class="pill"><span class="dot" style="background:#3b82f6;" aria-hidden="true"></span> U-Bahn/S-Bahn patarimai</span>
+            <span class="pill"><span class="dot" style="background:var(--brand2);" aria-hidden="true"></span> Biudžetas nuo €</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Berlino kortelė">
+          <div class="photo" role="img" aria-label="Berlino miesto nuotrauka"></div>
+          <div class="card-row">
+            <div class="mini">
+              <p class="kpi">Top 8</p>
+              <p class="kpi-sub">must-see vietos</p>
+            </div>
+            <div class="mini">
+              <p class="kpi">48h</p>
+              <p class="kpi-sub">aiškus maršrutas</p>
+            </div>
+            <div class="mini">
+              <p class="kpi">€</p>
+              <p class="kpi-sub">taupymo triukai</p>
+            </div>
+            <div class="mini">
+              <p class="kpi">Map</p>
+              <p class="kpi-sub">susisteminta logika</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="section-title">
+        <h2>Ką gausi šiame plane</h2>
+        <div class="hint">Greita, praktiška, be “vandens”.</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <strong>🧭 Maršrutas be blaškymosi</strong>
+          <p>Vietos sudėtos pagal rajonus ir logiškus perėjimus pėsčiomis / viešuoju transportu.</p>
+        </div>
+        <div class="card">
+          <strong>🍜 Maisto ir kavos “stopai”</strong>
+          <p>Trumpi sustojimai, kad turėtum energijos, o ne praleistum pusę dienos ieškodamas kur valgyti.</p>
+        </div>
+        <div class="card">
+          <strong>🎟️ Biudžetas ir taupymas</strong>
+          <p>Ką verta pirkti iš anksto, kada eiti nemokamai ir kaip išvengti turistinių spąstų.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planas">
+      <div class="section-title">
+        <h2>2 dienų planas (pavyzdys)</h2>
+        <div class="hint">Pritaikyk pagal laiką ir pomėgius.</div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Diena 1 – klasika + istorija</h3>
+          <ol class="timeline">
+            <li class="step">
+              <div class="num">1</div>
+              <div>
+                <h3>Ryto startas: Mitte</h3>
+                <p>Trumpas pasivaikščiojimas, fotostopai, kava.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">2</div>
+              <div>
+                <h3>Istorinis “core”</h3>
+                <p>Ikoniški taškai + lankytinos vietos netoli viena kitos.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">3</div>
+              <div>
+                <h3>Muziejus arba alternatyva</h3>
+                <p>Jei nemėgsti muziejų – kvartalų “street” maršrutas.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">4</div>
+              <div>
+                <h3>Vakaras: Spree pakrantė</h3>
+                <p>Vakarienė, barai, saulėlydis.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Diena 2 – rajonai + vibe</h3>
+          <ol class="timeline">
+            <li class="step">
+              <div class="num">1</div>
+              <div>
+                <h3>Kreuzberg / Neukölln</h3>
+                <p>Gatvės maistas, turgeliai, “local” jausmas.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">2</div>
+              <div>
+                <h3>Parkas + pertrauka</h3>
+                <p>Greitas poilsis ir piknikas (jei geras oras).</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">3</div>
+              <div>
+                <h3>Vintage / dizainas</h3>
+                <p>Parduotuvės, galerijos, mažos “hidden gems”.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">4</div>
+              <div>
+                <h3>Uždarymas: panorama</h3>
+                <p>Taškas su vaizdu į miestą (dieną arba vakarą).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <strong>🗺️ Mini patarimas dėl judėjimo</strong>
+        <p>
+          Berlinas labai patogus viešuoju transportu. Susidėk “bazinius” taškus į žemėlapį ir
+          planuok dieną pagal vieną rajoną, o ne “šokinėk” per miestą.
+        </p>
+      </div>
+    </section>
+
+    <section id="atsiliepimai">
+      <div class="section-title">
+        <h2>Atsiliepimai</h2>
+        <div class="hint">Šabloniniai tekstai – pasikeisk į savo.</div>
+      </div>
+
+      <div class="quote grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p style="margin:10px 0 0; color:var(--muted); font-weight:650;">
+            “Pagaliau planas, kur viskas logiškai sudėta. Nebuvo streso – tiesiog ėjom pagal maršrutą.”
+          </p>
+          <div class="who">— Eglė, 2 dienos Berlyne</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p style="margin:10px 0 0; color:var(--muted); font-weight:650;">
+            “Labiausiai patiko rajonų dalis – atradom vietas, kurių patys nebūtume radę.”
+          </p>
+          <div class="who">— Mantas, pirmas kartas</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★☆</div>
+          <p style="margin:10px 0 0; color:var(--muted); font-weight:650;">
+            “Super aiškiai. Pridėčiau dar vieną alternatyvą lietingam orui – bet ir taip labai gerai.”
+          </p>
+          <div class="who">— Justina, savaitgalis</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kaina">
+      <div class="section-title">
+        <h2>Kaina ir kas įeina</h2>
+        <div class="hint">Pritaikyk: nemokama / mokama / lead magnet.</div>
+      </div>
+
+      <div class="pricing">
+        <div class="card">
+          <strong>Berlin Weekend Plan</strong>
+          <div class="price">€9</div>
+          <div class="small">Vienkartinis atsisiuntimas • PDF + nuorodos</div>
+
+          <ul class="list">
+            <li class="li"><span class="check">✓</span> 2 dienų maršrutas su alternatyvomis</li>
+            <li class="li"><span class="check">✓</span> “Must-see” + “hidden gems” sąrašas</li>
+            <li class="li"><span class="check">✓</span> Transporto ir taupymo patarimai</li>
+            <li class="li"><span class="check">✓</span> Rekomenduojami maisto stopai</li>
+          </ul>
+
+          <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="#registracija">Pasiimti planą</a>
+            <a class="btn" href="#faq">Klausimai</a>
+          </div>
+        </div>
+
+        <div id="registracija" class="card">
+          <strong>Gauti planą / užklausa</strong>
+          <p class="small" style="margin:8px 0 14px;">Užpildyk formą – čia demo (be serverio). </p>
+
+          <form id="leadForm">
+            <div class="form-row">
+              <div>
+                <label for="name">Vardas</label>
+                <input id="name" name="name" placeholder="Pvz., Gintarė" required />
+              </div>
+              <div>
+                <label for="email">El. paštas</label>
+                <input id="email" name="email" type="email" placeholder="pvz@pastas.lt" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="style">Kelionės stilius</label>
+                <select id="style" name="style">
+                  <option>Miesto klasika</option>
+                  <option>Alternatyvus / rajonai</option>
+                  <option>Muziejai ir kultūra</option>
+                  <option>Maistas ir kava</option>
+                </select>
+              </div>
+              <div>
+                <label for="days">Kiek laiko būsi?</label>
+                <select id="days" name="days">
+                  <option>2 dienos</option>
+                  <option>3 dienos</option>
+                  <option>4+ dienos</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="note">Pastaba (nebūtina)</label>
+              <textarea id="note" name="note" placeholder="Ko labiausiai nori Berlyne?"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Siųsti →</button>
+
+            <p id="formMsg" class="small" style="margin:8px 0 0; display:none;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <div class="hint">Trumpi atsakymai, kurie mažina trintį.</div>
+      </div>
+
+      <div class="split">
+        <details open>
+          <summary>Ar planas tinka pirmą kartą Berlyne?</summary>
+          <p>Taip – pirmą dieną paliekama klasika, antrą – rajonai ir “vibe”, kad pajustum miestą.</p>
+        </details>
+        <details>
+          <summary>Ar tinka keliaujant vienam(-ai)?</summary>
+          <p>Taip. Maršrutas saugus ir patogus, o daug vietų tinka solo (kava, muziejai, pasivaikščiojimai).</p>
+        </details>
+        <details>
+          <summary>Ar galima pritaikyti pagal lietų / žiemą?</summary>
+          <p>Taip – plane turėk alternatyvas: muziejai, galerijos, “food halls”, vidaus erdvės.</p>
+        </details>
+        <details>
+          <summary>Kaip veikia forma šiame šablone?</summary>
+          <p>Demo režimas: paspaudus “Siųsti” gausi pranešimą. Integracijai prijunk savo backend / CRM.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center;">
+        <div>© <span id="year"></span> Berlin Weekend. Visos teisės saugomos.</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#top">Į viršų ↑</a>
+          <a href="#registracija">Registracija</a>
+          <a href="#highlights">Highlights</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll (native is OK, but this improves older browsers a bit)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.pushState(null, '', id);
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Demo form handler (replace with real submit)
+    const form = document.getElementById('leadForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      msg.style.display = 'block';
+      msg.textContent = `Ačiū, ${data.name}! Demo: forma užpildyta. (El. paštas: ${data.email})`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
